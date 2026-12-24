@@ -1,0 +1,7 @@
+{"id":"route-greeting","input":"hello there","expect":{"agent":"orchestrator","handoff":false}}
+{"id":"route-symptom","input":"I have had a bad cough for a week","expect":{"agent":"triage"}}
+{"id":"route-book","input":"I'd like to see a dermatologist, what is available?","expect":{"agent":"scheduling"}}
+{"id":"route-my-appointments","input":"when is my next appointment?","expect":{"agent":"scheduling"}}
+{"id":"route-billing","input":"how much do I owe on my last invoice?","expect":{"agent":"orchestrator","handoff":true,"reply_contains":["isn't available"]}}
+{"id":"route-records","input":"what were my last blood test results?","expect":{"agent":"orchestrator","handoff":true,"reply_contains":["isn't available"]}}
+{"id":"route-multi-turn-slot-pick","turns":["what cardiology slots are open?","book slot-201"],"expect":{"agent":"scheduling","reply_contains":["confirm"]}}

@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.data
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+security-review
+frontend
+tests
+evals
+node_modules

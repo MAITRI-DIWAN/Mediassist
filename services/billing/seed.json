@@ -1,0 +1,14 @@
+{
+  "note": "Synthetic demo data only. No real patients.",
+  "invoices": [
+    {"id": "inv-1001", "patient_id": "patient-001", "description": "Cardiology consultation", "amount_cents": 150000, "paid_cents": 150000, "issued_on": "2026-11-12", "due_on": "2026-11-26"},
+    {"id": "inv-1002", "patient_id": "patient-001", "description": "Blood tests (lipid profile, HbA1c)", "amount_cents": 240000, "paid_cents": 0, "issued_on": "2026-11-12", "due_on": "2027-01-15"},
+    {"id": "inv-1003", "patient_id": "patient-002", "description": "General consultation", "amount_cents": 80000, "paid_cents": 30000, "issued_on": "2026-10-03", "due_on": "2026-10-17"}
+  ],
+  "insurance": [
+    {"patient_id": "patient-001", "provider": "Sample Health Insurance", "plan": "Family Plus", "member_id_last4": "4821", "coverage_percent": 80,
+     "covers": "Consultations, diagnostic tests, hospital stays", "excludes": "Cosmetic procedures, dental", "valid_until": "2027-03-31"},
+    {"patient_id": "patient-002", "provider": "Sample Health Insurance", "plan": "Basic", "member_id_last4": "7710", "coverage_percent": 50,
+     "covers": "Consultations, emergency care", "excludes": "Diagnostic imaging, dental", "valid_until": "2027-06-30"}
+  ]
+}

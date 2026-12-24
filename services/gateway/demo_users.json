@@ -1,0 +1,8 @@
+[
+  {"email": "admin@mediassist.test", "password": "AdminDemo#2026", "name": "Demo Admin", "role": "admin"},
+  {"email": "staff@mediassist.test", "password": "StaffDemo#2026", "name": "Demo Staff", "role": "staff"},
+  {"email": "doctor.iyer@mediassist.test", "password": "DoctorDemo#2026", "name": "Dr. Meera Iyer", "role": "doctor", "doctor_id": "doc-01"},
+  {"email": "patient.a@mediassist.test", "password": "PatientDemo#2026", "name": "Test Patient A", "role": "patient", "patient_id": "patient-001"},
+  {"email": "patient.ab@mediassist.test", "password": "PatientDemo#2026", "name": "Test Patient AB", "role": "patient", "patient_id": "patient-002"},
+  {"email": "patient.c@mediassist.test", "password": "PatientDemo#2026", "name": "Test Patient C", "role": "patient", "patient_id": "patient-003"}
+]

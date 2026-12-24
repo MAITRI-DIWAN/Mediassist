@@ -1,0 +1,324 @@
+{
+  "specialties": [
+    {
+      "key": "general",
+      "name": "General Medicine",
+      "icon": "🩺",
+      "description": "First-line care for everyday illnesses, health checks and long-term conditions."
+    },
+    {
+      "key": "cardiology",
+      "name": "Cardiology",
+      "icon": "❤️",
+      "description": "Heart and blood-pressure care, from risk checks to ongoing treatment."
+    },
+    {
+      "key": "dermatology",
+      "name": "Dermatology",
+      "icon": "🧴",
+      "description": "Skin, hair and nail conditions, rashes, allergies and skin checks."
+    },
+    {
+      "key": "orthopedics",
+      "name": "Orthopedics",
+      "icon": "🦴",
+      "description": "Bones, joints and muscles: injuries, arthritis and mobility problems."
+    },
+    {
+      "key": "pediatrics",
+      "name": "Pediatrics",
+      "icon": "🧸",
+      "description": "Care for infants, children and teenagers, including vaccinations."
+    },
+    {
+      "key": "neurology",
+      "name": "Neurology",
+      "icon": "🧠",
+      "description": "Headaches, nerve and brain conditions, dizziness and sleep problems."
+    }
+  ],
+  "doctors": [
+    {
+      "id": "doc-01",
+      "name": "Dr. Meera Iyer",
+      "specialty": "general",
+      "qualification": "MBBS, MD (Internal Medicine)",
+      "experience_years": 14,
+      "languages": [
+        "English",
+        "Hindi",
+        "Tamil"
+      ],
+      "location": "Riverfront Campus",
+      "bio": "Focuses on preventive care and managing diabetes and hypertension."
+    },
+    {
+      "id": "doc-02",
+      "name": "Dr. Rohan Mehta",
+      "specialty": "general",
+      "qualification": "MBBS, DNB (Family Medicine)",
+      "experience_years": 9,
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "location": "Gandhinagar Campus",
+      "bio": "Family physician with an interest in lifestyle medicine."
+    },
+    {
+      "id": "doc-03",
+      "name": "Dr. Kavita Nair",
+      "specialty": "cardiology",
+      "qualification": "MBBS, MD, DM (Cardiology)",
+      "experience_years": 18,
+      "languages": [
+        "English",
+        "Hindi",
+        "Malayalam"
+      ],
+      "location": "Riverfront Campus",
+      "bio": "Heart-failure and preventive cardiology; runs the cardiac risk clinic."
+    },
+    {
+      "id": "doc-04",
+      "name": "Dr. Arjun Bhatt",
+      "specialty": "dermatology",
+      "qualification": "MBBS, MD (Dermatology)",
+      "experience_years": 11,
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "location": "Riverfront Campus",
+      "bio": "Treats eczema, acne, psoriasis and pigmentation disorders."
+    },
+    {
+      "id": "doc-05",
+      "name": "Dr. Sana Qureshi",
+      "specialty": "orthopedics",
+      "qualification": "MBBS, MS (Orthopaedics)",
+      "experience_years": 16,
+      "languages": [
+        "English",
+        "Hindi",
+        "Urdu"
+      ],
+      "location": "Vadodara Campus",
+      "bio": "Joint replacement and sports-injury specialist."
+    },
+    {
+      "id": "doc-06",
+      "name": "Dr. Vikram Sethi",
+      "specialty": "orthopedics",
+      "qualification": "MBBS, MS (Orthopaedics)",
+      "experience_years": 12,
+      "languages": [
+        "English",
+        "Hindi",
+        "Punjabi"
+      ],
+      "location": "Gandhinagar Campus",
+      "bio": "Spine and trauma care."
+    },
+    {
+      "id": "doc-07",
+      "name": "Dr. Priya Menon",
+      "specialty": "pediatrics",
+      "qualification": "MBBS, MD (Pediatrics)",
+      "experience_years": 10,
+      "languages": [
+        "English",
+        "Hindi",
+        "Malayalam"
+      ],
+      "location": "Riverfront Campus",
+      "bio": "Child growth, vaccination and common childhood illnesses."
+    },
+    {
+      "id": "doc-08",
+      "name": "Dr. Aditya Rao",
+      "specialty": "neurology",
+      "qualification": "MBBS, MD, DM (Neurology)",
+      "experience_years": 15,
+      "languages": [
+        "English",
+        "Hindi",
+        "Kannada"
+      ],
+      "location": "Vadodara Campus",
+      "bio": "Migraine, epilepsy and movement disorders."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-101",
+      "specialty": "general",
+      "doctor_id": "doc-01",
+      "doctor": "Dr. Meera Iyer",
+      "start": "2027-01-12 09:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-102",
+      "specialty": "general",
+      "doctor_id": "doc-01",
+      "doctor": "Dr. Meera Iyer",
+      "start": "2027-01-12 09:30",
+      "booked_by": null
+    },
+    {
+      "id": "slot-103",
+      "specialty": "general",
+      "doctor_id": "doc-02",
+      "doctor": "Dr. Rohan Mehta",
+      "start": "2027-01-13 14:00",
+      "booked_by": "patient-002"
+    },
+    {
+      "id": "slot-104",
+      "specialty": "general",
+      "doctor_id": "doc-02",
+      "doctor": "Dr. Rohan Mehta",
+      "start": "2027-01-13 14:30",
+      "booked_by": null
+    },
+    {
+      "id": "slot-105",
+      "specialty": "general",
+      "doctor_id": "doc-01",
+      "doctor": "Dr. Meera Iyer",
+      "start": "2027-01-15 09:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-106",
+      "specialty": "general",
+      "doctor_id": "doc-02",
+      "doctor": "Dr. Rohan Mehta",
+      "start": "2027-01-18 11:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-201",
+      "specialty": "cardiology",
+      "doctor_id": "doc-03",
+      "doctor": "Dr. Kavita Nair",
+      "start": "2027-01-14 10:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-202",
+      "specialty": "cardiology",
+      "doctor_id": "doc-03",
+      "doctor": "Dr. Kavita Nair",
+      "start": "2027-01-14 10:30",
+      "booked_by": "patient-001"
+    },
+    {
+      "id": "slot-203",
+      "specialty": "cardiology",
+      "doctor_id": "doc-03",
+      "doctor": "Dr. Kavita Nair",
+      "start": "2027-01-14 11:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-204",
+      "specialty": "cardiology",
+      "doctor_id": "doc-03",
+      "doctor": "Dr. Kavita Nair",
+      "start": "2027-01-19 10:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-301",
+      "specialty": "dermatology",
+      "doctor_id": "doc-04",
+      "doctor": "Dr. Arjun Bhatt",
+      "start": "2027-01-15 11:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-302",
+      "specialty": "dermatology",
+      "doctor_id": "doc-04",
+      "doctor": "Dr. Arjun Bhatt",
+      "start": "2027-01-15 11:30",
+      "booked_by": null
+    },
+    {
+      "id": "slot-303",
+      "specialty": "dermatology",
+      "doctor_id": "doc-04",
+      "doctor": "Dr. Arjun Bhatt",
+      "start": "2027-01-20 15:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-401",
+      "specialty": "orthopedics",
+      "doctor_id": "doc-05",
+      "doctor": "Dr. Sana Qureshi",
+      "start": "2027-01-13 10:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-402",
+      "specialty": "orthopedics",
+      "doctor_id": "doc-05",
+      "doctor": "Dr. Sana Qureshi",
+      "start": "2027-01-13 10:30",
+      "booked_by": null
+    },
+    {
+      "id": "slot-403",
+      "specialty": "orthopedics",
+      "doctor_id": "doc-06",
+      "doctor": "Dr. Vikram Sethi",
+      "start": "2027-01-16 16:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-501",
+      "specialty": "pediatrics",
+      "doctor_id": "doc-07",
+      "doctor": "Dr. Priya Menon",
+      "start": "2027-01-12 15:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-502",
+      "specialty": "pediatrics",
+      "doctor_id": "doc-07",
+      "doctor": "Dr. Priya Menon",
+      "start": "2027-01-12 15:30",
+      "booked_by": null
+    },
+    {
+      "id": "slot-503",
+      "specialty": "pediatrics",
+      "doctor_id": "doc-07",
+      "doctor": "Dr. Priya Menon",
+      "start": "2027-01-17 09:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-601",
+      "specialty": "neurology",
+      "doctor_id": "doc-08",
+      "doctor": "Dr. Aditya Rao",
+      "start": "2027-01-14 14:00",
+      "booked_by": null
+    },
+    {
+      "id": "slot-602",
+      "specialty": "neurology",
+      "doctor_id": "doc-08",
+      "doctor": "Dr. Aditya Rao",
+      "start": "2027-01-21 10:00",
+      "booked_by": null
+    }
+  ]
+}

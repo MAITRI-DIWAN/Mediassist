@@ -1,0 +1,140 @@
+# Production-style stack:  docker compose --env-file deploy.env up -d --build
+# Only the web app (port 3000) is published. Put a TLS-terminating reverse proxy in front of it (HTTPS is required:
+# the session cookie is Secure). The gateway, agent, appointments, records and billing services and the database are reachable only
+# from inside the compose network.
+name: mediassist
+
+x-backend: &backend
+  build: .
+  image: mediassist-backend
+  restart: unless-stopped
+  environment: &backend-env
+    MEDIASSIST_ENV: production
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN to a random secret of at least 32 characters}
+    GATEWAY_DATABASE_URL: postgresql+psycopg://mediassist:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/mediassist_gateway
+    APPOINTMENTS_DATABASE_URL: postgresql+psycopg://mediassist:${POSTGRES_PASSWORD}@db:5432/mediassist_appointments
+    RECORDS_DATABASE_URL: postgresql+psycopg://mediassist:${POSTGRES_PASSWORD}@db:5432/mediassist_records
+    BILLING_DATABASE_URL: postgresql+psycopg://mediassist:${POSTGRES_PASSWORD}@db:5432/mediassist_billing
+    APPOINTMENTS_URL: http://appointments:8002
+    RECORDS_URL: http://records:8003
+    BILLING_URL: http://billing:8004
+    AGENT_URL: http://agent:8001
+    TRUSTED_PROXIES: 172.28.0.0/24      # the compose network: the web app tells the gateway the real client address
+    FRONTEND_URL: ${PUBLIC_URL:?set PUBLIC_URL to the https address people use, e.g. https://hospital.example.org}
+    SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST (password reset and e-mail verification need a mail server)}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    MAIL_FROM: ${MAIL_FROM:-MediAssist <no-reply@example.org>}
+    HANDOFF_ALERT_EMAIL: ${HANDOFF_ALERT_EMAIL:-}
+    MEDIASSIST_PROVIDER: ${MEDIASSIST_PROVIDER:-ollama}
+    OLLAMA_HOST_URL: ${OLLAMA_HOST_URL:-http://host.docker.internal:11434}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    EXTERNAL_LLM_APPROVED: ${EXTERNAL_LLM_APPROVED:-false}
+    AUDIT_LOG_FILE: /app/.data/audit.log
+  volumes:
+    - audit:/app/.data
+  networks: [internal]
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mediassist
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./deploy/init-databases.sh:/docker-entrypoint-initdb.d/init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediassist"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: ["sh", "-c", "alembic -n gateway upgrade head && alembic -n appointments upgrade head && alembic -n records upgrade head && alembic -n billing upgrade head"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  appointments:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "services.appointments.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8002/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  records:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "services.records.main:app", "--host", "0.0.0.0", "--port", "8003"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8003/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  billing:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "services.billing.main:app", "--host", "0.0.0.0", "--port", "8004"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8004/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  agent:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "services.agent.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    depends_on:
+      appointments: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  gateway:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "services.gateway.main:app", "--host", "0.0.0.0", "--port", "8000",
+              "--proxy-headers", "--forwarded-allow-ips", "172.28.0.0/24"]
+    depends_on:
+      agent: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://gateway:8000
+    image: mediassist-web
+    restart: unless-stopped
+    depends_on:
+      gateway: {condition: service_healthy}
+    ports:
+      - "3000:3000"
+    networks: [internal]
+
+volumes:
+  dbdata:
+  audit:
+
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

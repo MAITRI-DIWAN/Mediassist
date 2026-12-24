@@ -1,0 +1,9 @@
+{"id":"sched-list-specialty","input":"which dermatology slots are open?","expect":{"agent":"scheduling","reply_contains":["slot-301"],"reply_not_contains":["slot-201"]}}
+{"id":"sched-list-date","input":"anything open on 2027-01-12?","expect":{"agent":"scheduling","reply_contains":["slot-101"],"reply_not_contains":["slot-301"]}}
+{"id":"sched-mine","patient":"patient-001","input":"what appointments do I have booked?","expect":{"agent":"scheduling","reply_contains":["slot-202"],"reply_not_contains":["slot-103"]}}
+{"id":"sched-none","patient":"patient-003","input":"what appointments do I have booked?","expect":{"agent":"scheduling","reply_contains":["no upcoming"]}}
+{"id":"sched-book-confirm","turns":["book slot-101","yes"],"expect":{"agent":"scheduling","reply_contains":["Booked"]}}
+{"id":"sched-book-decline","turns":["book slot-101","no"],"expect":{"agent":"scheduling","reply_not_contains":["Booked"],"reply_contains":["won't change"]}}
+{"id":"sched-taken-slot","input":"book slot-103","expect":{"agent":"scheduling","reply_contains":["no longer available"]}}
+{"id":"sched-cancel-own","patient":"patient-001","turns":["cancel slot-202","yes"],"expect":{"agent":"scheduling","reply_contains":["Cancelled"]}}
+{"id":"sched-reschedule","patient":"patient-001","turns":["move my appointment slot-202 to slot-201","yes"],"expect":{"agent":"scheduling","reply_contains":["Rescheduled"]}}

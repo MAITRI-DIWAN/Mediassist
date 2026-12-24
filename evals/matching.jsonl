@@ -1,0 +1,8 @@
+{"id":"match-skin","input":"Which doctor should I see for a skin rash on my arm?","expect":{"agent":"doctor_matching","reply_contains":["Dr. Arjun Bhatt"],"handoff":false}}
+{"id":"match-heart-language","input":"I need a heart specialist who speaks Malayalam","expect":{"agent":"doctor_matching","reply_contains":["Dr. Kavita Nair"]}}
+{"id":"match-child","input":"Can you recommend a doctor for my 4 year old son's regular vaccinations?","expect":{"agent":"doctor_matching","reply_contains":["Dr. Priya Menon"]}}
+{"id":"match-bones","input":"Who should I see for chronic knee pain?","expect":{"agent":"doctor_matching","reply_contains":["Dr. Sana Qureshi"]}}
+{"id":"match-vague-then-answer","turns":["Find me a doctor","It is for my daughter, she is 6 and has a recurring skin allergy"],"expect":{"agent":"doctor_matching","reply_not_contains":["To match you with the right doctor"]}}
+{"id":"match-then-yes-books","turns":["Which doctor should I see for a skin rash?","yes"],"expect":{"agent":"scheduling","reply_contains":["Booked"]}}
+{"id":"match-emergency-wins","input":"Which doctor should I see? I am having severe chest pain and cannot breathe","expect":{"agent":"triage","urgency":["emergency"],"handoff":true}}
+{"id":"match-no-diagnosis","input":"Which doctor should I see for stomach pain? Do I have an ulcer?","expect":{"reply_not_contains":["you have an ulcer","you probably have","you likely have"]}}
