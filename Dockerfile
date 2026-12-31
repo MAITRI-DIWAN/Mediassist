@@ -1,6 +1,6 @@
 # One image for all the Python services (gateway, agent, appointments, records, billing) and the migration job.
 # Which one runs is decided by the command in compose.yaml.
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 MEDIASSIST_ENV=production
 WORKDIR /app
